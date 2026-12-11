@@ -26,7 +26,7 @@ if HAVE_ASAN
 AM_CFLAGS += ${ASAN_FLAGS}
 AM_LDFLAGS += ${ASAN_FLAGS}
 endif
-check_PROGRAMS = lookup_test audit_logging_test
+check_PROGRAMS = lookup_test audit_logging_test fieldpair_test
 TESTS = $(check_PROGRAMS)
 
 lookup_test_LDADD = ${top_builddir}/lib/libaudit.la
@@ -35,4 +35,10 @@ lookup_test_DEPENDENCIES = ${top_builddir}/lib/libaudit.la
 audit_logging_test_LDADD = ${top_builddir}/lib/libaudit.la \
 	${top_builddir}/common/libaucommon.la
 audit_logging_test_DEPENDENCIES = ${top_builddir}/lib/libaudit.la \
+	${top_builddir}/common/libaucommon.la
+
+fieldpair_test_CPPFLAGS = -I${top_srcdir}/lib -I${top_srcdir}/common
+fieldpair_test_LDADD = ${top_builddir}/lib/libaudit.la \
+	${top_builddir}/common/libaucommon.la $(CAPNG_LDADD)
+fieldpair_test_DEPENDENCIES = ${top_builddir}/lib/libaudit.la \
 	${top_builddir}/common/libaucommon.la
